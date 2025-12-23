@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadie’s Own | Luxury Pink Self-Care & Accessories</title>
+  <meta name="description" content="Sadie’s Own — candles, sugar scrubs, room sprays, bath salts, and bracelets. Soft pink luxury vibe." />
+
+  <style>
+    :root{
+      --bg:#fff6fb;
+      --card:#ffffff;
+      --text:#000000;           /* black font */
+      --muted:#3a3a3a;
+      --brand:#f3b6d3;
+      --brand2:#ffe3f1;
+      --line:#f1d6e5;
+      --shadow: 0 18px 60px rgba(0,0,0,.08);
+      --radius: 20px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 650px at 15% 0%, var(--brand2), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, #ffd1e8, transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(255,246,251,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:14px 24px; max-width:var(--max); margin:0 auto;
+    }
+    .logo{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.2px}
+    .mark{
+      width:36px; height:36px; border-radius:14px;
+      background: linear-gradient(135deg, var(--brand), #ffd1e8);
+      display:grid; place-items:center;
+      box-shadow: 0 12px 28px rgba(243,182,211,.45);
+      border:1px solid rgba(255,255,255,.85);
+    }
+    .nav-links{display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .nav-links a{
+      font-size:14px; color:var(--muted);
+      padding:8px 10px; border-radius:14px;
+    }
+    .nav-links a:hover{background:#ffffffb8; color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:16px; font-weight:800;
+      border:1px solid var(--line);
+      background:#fff;
+      box-shadow: 0 10px 26px rgba(0,0,0,.06);
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      font-size:14px;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,0,0,.08)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), #ffd1e8);
+      border-color: rgba(243,182,211,.55);
+    }
+    .btn.ghost{background:transparent}
+    .hero{padding:44px 0 10px}
+    .hero-grid{
+      display:grid; grid-template-columns: 1.05fr .95fr;
+      gap:22px; align-items:stretch;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      background: rgba(255,255,255,.86);
+      border:1px solid var(--line);
+      color:var(--muted);
+      width:fit-content;
+      font-size:13px;
+      font-weight:700;
+    }
+    h1{
+      font-size: clamp(36px, 4.2vw, 58px);
+      line-height:1.05;
+      margin:14px 0 12px;
+      letter-spacing:-.7px;
+    }
+    .lead{font-size:16px; color:var(--muted); max-width:60ch; margin:0 0 18px}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin: 14px 0 18px}
+    .meta{display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:13px}
+
+    .card{
+      background: rgba(255,255,255,.90);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{
+      padding: 18px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      min-height: 330px;
+      position:relative; overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-90px -90px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 35% 35%, #fff, #ffd1e8 55%, transparent 72%);
+      opacity:.9;
+      transform: rotate(18deg);
+    }
+    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:14px}
+    .mini{
+      padding:14px; border-radius:18px;
+      background: rgba(255,255,255,.92);
+      border:1px solid var(--line);
+    }
+    .mini b{display:block; margin-bottom:4px}
+    .tiny{font-size:12px; color:var(--muted)}
+    section{padding: 26px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:12px;
+    }
+    .section-title h2{margin:0; font-size:22px}
+    .section-title p{margin:0; color:var(--muted); font-size:14px}
+
+    .products{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .product{padding:16px}
+    .tag{
+      display:inline-flex; font-size:12px; color:#1c1c1c;
+      background: rgba(243,182,211,.30);
+      border:1px solid rgba(243,182,211,.55);
+      padding:6px 10px; border-radius:999px;
+      margin-bottom:10px; width:fit-content; font-weight:900;
+    }
+    .product h3{margin:6px 0 6px; letter-spacing:-.2px}
+    .product p{margin:0; color:var(--muted); font-size:14px}
+    .product .row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px}
+    .price{font-weight:1000}
+    .placeholder-img{
+      height:120px; border-radius:18px;
+      background: linear-gradient(135deg, #fff, #ffe3f1);
+      border:1px solid rgba(241,214,229,.9);
+      display:grid; place-items:center;
+      color: rgba(0,0,0,.55);
+      font-weight:1000;
+      margin-bottom:12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 12px;
+    }
+
+    .about{display:grid; grid-template-columns: .95fr 1.05fr; gap:14px}
+    .box{padding:18px}
+    .divider{height:1px; background:var(--line); margin: 14px 0}
+
+    .testimonials{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .quote{padding:16px}
+    .quote p{margin:0 0 10px; color:var(--muted)}
+    .quote b{font-size:14px}
+
+    .faq{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    details{
+      padding:14px 16px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.92);
+    }
+    summary{cursor:pointer; font-weight:1000}
+
+    .cart{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      width:min(420px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px);
+      overflow:auto;
+      display:none;
+      z-index:50;
+    }
+    .cart-header{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+    }
+    .cart-body{padding:14px 16px}
+    .cart-item{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      padding:10px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .qty{
+      display:flex; gap:8px; align-items:center; justify-content:flex-end;
+    }
+    .qty button{padding:6px 10px; border-radius:12px}
+    .cart-footer{
+      padding:14px 16px;
+      border-top:1px solid var(--line);
+      display:grid;
+      gap:10px;
+    }
+    .total{
+      display:flex; justify-content:space-between; font-weight:1000;
+    }
+    .contact{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    footer{padding: 20px 0 40px; color:var(--muted); font-size:13px; text-align:center}
+
+    @media (max-width: 900px){
+      .hero-grid, .products, .about, .testimonials, .faq, .contact{grid-template-columns: 1fr}
+      .nav-inner{padding:14px 16px}
+      .wrap{padding:18px}
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    const IG_URL = "https://instagram.com/sadies.own";
+    const EMAIL = "sadiejanzen4@gmail.com";
+
+    const PRODUCTS = [
+      { id:"vanilla-creme-latte", name:"Vanilla Crème Latte (Candle)", price:25, tag:"Candle" },
+      { id:"vanilla-iced-coffee", name:"Vanilla Iced Coffee (Candle)", price:25, tag:"Candle" },
+      { id:"bracelets", name:"Bracelets", price:15, tag:"Accessories" },
+      { id:"sugar-scrub", name:"Sugar Scrub", price:10, tag:"Bath & Body" },
+      { id:"room-spray", name:"Room Spray", price:15, tag:"Home" },
+      { id:"bath-salts", name:"Bath Salts", price:15, tag:"Bath & Body" },
+    ];
+
+    let cart = {}; // {id: qty}
+
+    function money(n){ return "$" + n.toFixed(2); }
+
+    function addToCart(id){
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      openCart();
+    }
+    function changeQty(id, delta){
+      cart[id] = (cart[id] || 0) + delta;
+      if(cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+    function cartCount(){
+      return Object.values(cart).reduce((a,b)=>a+b,0);
+    }
+    function cartTotal(){
+      let total = 0;
+      for(const [id,qty] of Object.entries(cart)){
+        const p = PRODUCTS.find(x=>x.id===id);
+        if(p) total += p.price * qty;
+      }
+      return total;
+    }
+    function openCart(){
+      document.getElementById("cart").style.display = "block";
+    }
+    function closeCart(){
+      document.getElementById("cart").style.display = "none";
+    }
+    function clearCart(){
+      cart = {};
+      renderCart();
+    }
+
+    function renderCart(){
+      document.getElementById("cartCount").textContent = cartCount();
+      const itemsEl = document.getElementById("cartItems");
+      itemsEl.innerHTML = "";
+
+      const entries = Object.entries(cart);
+      if(entries.length === 0){
+        itemsEl.innerHTML = `<p class="tiny" style="margin:0; color:var(--muted)">Your cart is empty.</p>`;
+      } else {
+        for(const [id,qty] of entries){
+          const p = PRODUCTS.find(x=>x.id===id);
+          const lineTotal = p.price * qty;
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <div>
+              <div style="font-weight:1000">${p.name}</div>
+              <div class="tiny">${money(p.price)} each • Line: ${money(lineTotal)}</div>
+            </div>
+            <div class="qty">
+              <button class="btn ghost" onclick="changeQty('${id}', -1)">−</button>
+              <div style="min-width:22px; text-align:center; font-weight:1000">${qty}</div>
+              <button class="btn ghost" onclick="changeQty('${id}', 1)">+</button>
+            </div>
+          `;
+          itemsEl.appendChild(row);
+        }
+      }
+
+      document.getElementById("cartTotal").textContent = money(cartTotal());
+      const badge = document.getElementById("floatingCount");
+      badge.textContent = cartCount();
+      badge.style.display = cartCount() ? "inline-flex" : "none";
+    }
+
+    function checkoutEmail(){
+      const entries = Object.entries(cart);
+      if(entries.length === 0){
+        alert("Your cart is empty.");
+        return;
+      }
+      const lines = [];
+      lines.push("ORDER REQUEST — Sadie’s Own");
+      lines.push("");
+      lines.push("Items:");
+      for(const [id,qty] of entries){
+        const p = PRODUCTS.find(x=>x.id===id);
+        lines.push(`- ${p.name} x${qty} (${money(p.price)} each)`);
+      }
+      lines.push("");
+      lines.push(`Subtotal: ${money(cartTotal())}`);
+      lines.push("");
+      lines.push("Customer details (please fill in):");
+      lines.push("- Name:");
+      lines.push("- Phone:");
+      lines.push("- Address (if shipping):");
+      lines.push("- Pickup or Shipping:");
+      lines.push("");
+      lines.push("Notes / scent preferences / custom requests:");
+
+      const subject = encodeURIComponent("Order Request — Sadie’s Own");
+      const body = encodeURIComponent(lines.join("\n"));
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => renderCart());
+  </script>
+
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top">
+        <div class="mark" aria-hidden="true"><span>S</span></div>
+        <div>Sadie’s Own</div>
+      </a>
+      <div class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="#bestsellers">Products</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <button class="btn primary" onclick="openCart()">Cart <span style="margin-left:8px; font-weight:1000" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill">🎀 Luxury pink • Black typography • Small-batch</div>
+          <h1>Luxury self-care, made to feel special.</h1>
+          <p class="lead">
+            Welcome to <b>Sadie’s Own</b> — candles, bath + body, and accessories that turn your routine into a soft, elevated moment.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#bestsellers">Shop products</a>
+            <a class="btn" href="#" onclick="window.open(IG_URL,'_blank'); return false;">Follow @sadies.own</a>
+          </div>
+
+          <div class="meta">
+            <span>🕯️ Candles</span>
+            <span>🫧 Sugar Scrub</span>
+            <span>🌸 Room Spray</span>
+            <span>🛁 Bath Salts</span>
+            <span>✨ Bracelets</span>
+          </div>
+        </div>
+
+        <div class="card hero-card">
+          <div>
+            <h3>Top sellers</h3>
+            <p>Add to cart, then checkout — it emails your order to Sadie’s Own.</p>
+          </div>
+          <div class="grid-2">
+            <div class="mini"><b>Vanilla Crème Latte</b><span class="tiny">$25 • Candle</span></div>
+            <div class="mini"><b>Vanilla Iced Coffee</b><span class="tiny">$25 • Candle</span></div>
+            <div class="mini"><b>Sugar Scrub</b><span class="tiny">$10 • Bath & Body</span></div>
+            <div class="mini"><b>Room Spray</b><span class="tiny">$15 • Home</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop">
+      <div class="section-title">
+        <div>
+          <h2>Shop</h2>
+          <p>Browse products and add to cart.</p>
+        </div>
+      </div>
+
+      <div class="products">
+        <div class="card product">
+          <div class="placeholder-img">Instagram</div>
+          <div class="tag">New drops</div>
+          <h3>@sadies.own</h3>
+          <p>New launches, restocks, and behind-the-scenes.</p>
+          <div class="row">
+            <span class="price">Open</span>
+            <a class="btn" href="#" onclick="window.open(IG_URL,'_blank'); return false;">Open Instagram</a>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Email</div>
+          <div class="tag">Questions</div>
+          <h3>Contact</h3>
+          <p>Custom bundles, collabs, or order help.</p>
+          <div class="row">
+            <span class="price">Email</span>
+            <a class="btn primary" href="mailto:sadiejanzen4@gmail.com">Send email</a>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Cart</div>
+          <div class="tag">Checkout</div>
+          <h3>Order on the website</h3>
+          <p>Add items to your cart and checkout by email in one tap.</p>
+          <div class="row">
+            <span class="price">Ready</span>
+            <button class="btn primary" onclick="openCart()">Open cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="bestsellers">
+      <div class="section-title">
+        <div>
+          <h2>Products</h2>
+          <p>Your top 6 — luxe pink vibe, clean layout.</p>
+        </div>
+      </div>
+
+      <div class="products">
+        <div class="card product">
+          <div class="placeholder-img">Photo</div>
+          <div class="tag">Candle</div>
+          <h3>Vanilla Crème Latte</h3>
+          <p>Warm, creamy, and cozy — the ultimate soft-luxe scent.</p>
+          <div class="row">
+            <span class="price">$25</span>
+            <button class="btn primary" onclick="addToCart('vanilla-creme-latte')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Photo</div>
+          <div class="tag">Candle</div>
+          <h3>Vanilla Iced Coffee</h3>
+          <p>Sweet, smooth, café-inspired — cute and cozy.</p>
+          <div class="row">
+            <span class="price">$25</span>
+            <button class="btn primary" onclick="addToCart('vanilla-iced-coffee')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Photo</div>
+          <div class="tag">Accessories</div>
+          <h3>Bracelets</h3>
+          <p>Simple, pretty, and giftable — perfect everyday add-on.</p>
+          <div class="row">
+            <span class="price">$15</span>
+            <button class="btn primary" onclick="addToCart('bracelets')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Photo</div>
+          <div class="tag">Bath & Body</div>
+          <h3>Sugar Scrub</h3>
+          <p>Exfoliate + glow — soft skin, luxe feel, cute packaging.</p>
+          <div class="row">
+            <span class="price">$10</span>
+            <button class="btn primary" onclick="addToCart('sugar-scrub')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Photo</div>
+          <div class="tag">Home</div>
+          <h3>Room Spray</h3>
+          <p>Instant refresh for linens, rooms, and cozy spaces.</p>
+          <div class="row">
+            <span class="price">$15</span>
+            <button class="btn primary" onclick="addToCart('room-spray')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="placeholder-img">Photo</div>
+          <div class="tag">Bath & Body</div>
+          <h3>Bath Salts</h3>
+          <p>A spa moment at home — soak, relax, reset.</p>
+          <div class="row">
+            <span class="price">$15</span>
+            <button class="btn primary" onclick="addToCart('bath-salts')">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-title">
+        <div>
+          <h2>About Sadie’s Own</h2>
+          <p>Small-batch, luxe details, made with care.</p>
+        </div>
+      </div>
+
+      <div class="about">
+        <div class="card box">
+          <h3 style="margin-top:0">Hi, I’m Sadie 👋</h3>
+          <p style="margin:0; color:var(--muted)">
+            I create small-batch self-care and accessories with a luxury pink aesthetic — clean, cute, and giftable.
+            Each product is designed to feel like a little upgrade to your day.
+          </p>
+          <div class="divider"></div>
+          <p class="tiny" style="margin:0">
+            Want me to add shipping details, pickup locations, or a “how to order” section? Tell me what you do.
+          </p>
+        </div>
+
+        <div class="card box">
+          <h3 style="margin-top:0">What you can expect</h3>
+          <ul style="margin:12px 0 0; padding:0; list-style:none; display:grid; gap:10px">
+            <li style="background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:18px; padding:12px 14px; color:var(--muted); font-size:14px;">✨ Luxe presentation + cute packaging</li>
+            <li style="background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:18px; padding:12px 14px; color:var(--muted); font-size:14px;">🎁 Perfect for gifts + self-care nights</li>
+            <li style="background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:18px; padding:12px 14px; color:var(--muted); font-size:14px;">💗 Seasonal drops + limited editions</li>
+            <li style="background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:18px; padding:12px 14px; color:var(--muted); font-size:14px;">📩 Easy ordering via website checkout</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="section-title">
+        <div>
+          <h2>Reviews</h2>
+          <p>Replace these with real customer messages anytime.</p>
+        </div>
+      </div>
+
+      <div class="testimonials">
+        <div class="card quote">
+          <p>“So pretty in person — the scent is perfect and the packaging feels expensive.”</p>
+          <b>— Customer</b>
+        </div>
+        <div class="card quote">
+          <p>“My new go-to gift. Everything looks so luxe and smells amazing.”</p>
+          <b>— Customer</b>
+        </div>
+        <div class="card quote">
+          <p>“Fast, friendly, and the quality is unreal. I’m ordering again.”</p>
+          <b>— Customer</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-title">
+        <div>
+          <h2>FAQ</h2>
+          <p>Quick answers for buyers.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>How do I order?</summary>
+          <p class="tiny">Add items to cart → tap “Checkout (Email Order)”. You’ll send your details and I’ll confirm payment + pickup/shipping.</p>
+        </details>
+        <details>
+          <summary>What payments do you accept?</summary>
+          <p class="tiny">Add what you use (e-transfer, cash pickup, card invoice, etc.). Tell me and I’ll update this line.</p>
+        </details>
+        <details>
+          <summary>Pickup or shipping?</summary>
+          <p class="tiny">Add your pickup area and whether you ship across Canada. Tell me your details and I’ll customize.</p>
+        </details>
+        <details>
+          <summary>How do I contact you?</summary>
+          <p class="tiny">Email <a href="mailto:sadiejanzen4@gmail.com"><b>sadiejanzen4@gmail.com</b></a> or DM <b>@sadies.own</b>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <div>
+          <h2>Contact</h2>
+          <p>Custom orders, questions, or collabs.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="card box">
+          <h3 style="margin-top:0">Email</h3>
+          <a class="btn primary" href="mailto:sadiejanzen4@gmail.com">sadiejanzen4@gmail.com</a>
+          <p class="tiny" style="margin:12px 0 0">Tell me what you want (product, scent, quantity, and when you need it).</p>
+        </div>
+
+        <div class="card box">
+          <h3 style="margin-top:0">Instagram</h3>
+          <button class="btn" onclick="window.open(IG_URL,'_blank')">@sadies.own</button>
+          <div class="divider"></div>
+          <button class="btn primary" onclick="openCart()">Open cart</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Sadie’s Own • Luxury pink self-care & accessories
+    </footer>
+  </main>
+
+  <!-- CART -->
+  <div id="cart" class="card cart" aria-live="polite">
+    <div class="cart-header">
+      <div style="font-weight:1000">Your Cart</div>
+      <div style="display:flex; gap:8px; align-items:center">
+        <button class="btn ghost" onclick="clearCart()">Clear</button>
+        <button class="btn" onclick="closeCart()">Close</button>
+      </div>
+    </div>
+    <div class="cart-body">
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart-footer">
+      <div class="total">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn primary" onclick="checkoutEmail()">Checkout (Email Order)</button>
+      <p class="tiny" style="margin:0">This opens your email app with your cart filled in.</p>
+    </div>
+  </div>
+
+  <!-- Floating cart button (mobile-friendly) -->
+  <button class="btn primary" onclick="openCart()" style="position:fixed; left:16px; bottom:16px; z-index:60;">
+    Cart
+    <span id="floatingCount" style="display:none; margin-left:8px; background:#fff; border:1px solid var(--line); padding:2px 8px; border-radius:999px; font-weight:1000;">0</span>
+  </button>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
